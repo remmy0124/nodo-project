@@ -104,6 +104,9 @@ h3{font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.12}
   .net-wrap{height:300px;order:2}
 }
 
+.hero .cohort{margin-top:24px;font-size:16px;color:var(--niebla)}
+.hero .cohort strong{color:var(--lima)}
+
 /* intro statement */
 .intro{background:var(--papel)}
 .intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px);align-items:start}
@@ -358,7 +361,7 @@ h3{font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.12}
 .final p{font-size:19px;color:var(--niebla)}
 .final .net-wrap{height:min(52vh,460px)}
 .final .deadline{font-size:17px;color:var(--papel);margin:16px 0 0}
-.keys{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.5vw,48px)}
+.keys{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.5vw,48px)}
 .keys li{border-top:2px solid var(--linea-2);padding-top:20px}
 .keys span{display:block;font-size:17px;color:var(--papel)}
 .keys strong{display:block;margin-top:8px;font:800 clamp(28px,3.4vw,44px)/1.05 var(--display);font-stretch:112%;letter-spacing:-.03em;color:var(--lima);text-wrap:balance}
@@ -373,9 +376,6 @@ h3{font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.12}
 .moves{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:14px;font-size:18px}
 .moves b{display:block;font:700 22px/1.2 var(--display);font-stretch:112%}
 .tally iframe{display:block;width:100%;border:0}
-.todo{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
-.todo li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
-.todo li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;border:2px dashed var(--piedra);margin-top:7px}
 .dev{border:2px dashed var(--coral-p);border-radius:var(--r);padding:22px;background:var(--blanco);align-self:start}
 .dev strong{display:block;color:var(--coral-p);font:700 15px var(--body);margin-bottom:8px}
 .dev p{font-size:15px;margin-bottom:.6em}
@@ -442,6 +442,7 @@ footer .legal{flex-basis:100%;font-size:13px;color:var(--niebla);border-top:1px 
         <a class="btn primary" href="#participar">Quiero participar <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#como-funciona">Conoce cómo funciona</a>
       </div>
+      <p class="cohort"><strong>Primera cohorte: máximo 25 cupos.</strong> Reto del <time datetime="2027-01-11">11 de enero</time> al <time datetime="2027-02-21">21 de febrero de 2027</time>. Postúlate hasta el <time datetime="2027-01-04">lunes 4 de enero</time>.</p>
       <p class="signature" lang="en">Growth is better together.</p>
     </div>
     <div class="net-wrap" aria-hidden="true">
@@ -815,7 +816,8 @@ footer .legal{flex-basis:100%;font-size:13px;color:var(--niebla);border-top:1px 
     <ul class="keys rv" aria-label="Fechas clave y cupos">
       <li><span>Fecha límite para postularte</span><strong><time datetime="2027-01-04">Lunes 4 de enero, 2027</time></strong></li>
       <li><span>Kick-off virtual</span><strong><time datetime="2027-01-10">Domingo 10 de enero, 2027</time></strong><small data-kickoff-time>Hora por confirmar</small></li>
-      <li><span>Máximo</span><strong>25 cupos</strong></li>
+      <li><span>Seis semanas de reto</span><strong><time datetime="2027-01-11">11 de enero</time> al <time datetime="2027-02-21">21 de febrero, 2027</time></strong></li>
+      <li><span>Primera cohorte</span><strong>Máximo 25 cupos</strong></li>
     </ul>
   </div>
 </section>
@@ -829,14 +831,9 @@ footer .legal{flex-basis:100%;font-size:13px;color:var(--niebla);border-top:1px 
       <ul class="moves">
         <li><b>Postúlate.</b> Completa el formulario a más tardar el <time datetime="2027-01-04">4 de enero</time>.</li>
         <li><b>Arrancamos.</b> Nos vemos en el kick-off virtual el <time datetime="2027-01-10">domingo 10 de enero</time>.</li>
+        <li><b>Vivimos el reto.</b> Son seis semanas, del <time datetime="2027-01-11">11 de enero</time> al <time datetime="2027-02-21">21 de febrero</time>.</li>
       </ul>
       <p id="form-link"><a class="btn primary" href="https://tally.so/r/Nq0ApN" target="_blank" rel="noopener">Completar el formulario<span class="sr"> (abre en una pestaña nueva)</span> <span aria-hidden="true">↗</span></a></p>
-      <p>Todavía nos falta confirmar:</p>
-      <ul class="todo">
-        <li>La hora del kick-off virtual.</li>
-        <li>Las condiciones de pago, custodia, excepciones y devolución de los depósitos.</li>
-        <li>Los criterios finales de ejercicio y aprendizaje.</li>
-      </ul>
       <p style="margin-top:22px">Mientras tanto, puedes volver a revisar <a href="#habitos">los hábitos</a> o <a href="#compromiso">calcular tu compromiso</a>.</p>
     </div>
     <!-- Tally: solo aparece si embed.js carga; si no, queda el botón. -->
