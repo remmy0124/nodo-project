@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NODO, Growth is better together</title>
+<meta name="claude:search" content="Prototipo de página web para NODO, una comunidad de crecimiento personal con un reto de seis semanas en marca personal, ejercicio y aprendizaje. Incluye una red de nodos interactiva en el hero, una secuencia de cómo funciona, un explorador de hábitos, una calculadora informativa de depósitos, la evidencia detrás del diseño, la historia de origen y las personas detrás del proyecto. Diseño editorial en verde profundo, papel y coral, con tipografía Archivo y DM Sans. Es una landing page o sitio de comunidad.">
+<meta name="description" content="NODO es una comunidad para crecer y construir hábitos acompañado. Un reto de seis semanas en marca personal, ejercicio y aprendizaje.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --raiz:#11241E;--raiz-2:#17302A;--linea:#2E4A40;--linea-2:#3D5E52;
+  --papel:#F7F4EE;--blanco:#FFFFFF;--borde:#DCD8CF;
+  --coral:#FF5A36;--coral-p:#C9381A;--brote:#1E9E68;--lima:#DDF46B;
+  --piedra:#6B716C;--niebla:#B9C6BF;
+  --display:"Archivo","Arial Black",Arial,sans-serif;
+  --body:"DM Sans",Arial,sans-serif;
+  --wrap:1240px;--gut:clamp(16px,4vw,40px);
+  --r:18px;--pill:999px;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--papel);color:var(--raiz);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg,canvas{display:block}
+a{color:inherit}
+p{margin:0 0 1em;max-width:62ch}
+h1,h2,h3,h4{font-family:var(--display);font-stretch:112%;margin:0;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(34px,5.2vw,60px);font-weight:800}
+h3{font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.12}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--gut)}
+.band{padding-block:clamp(72px,11vw,140px)}
+.dark{background:var(--raiz);color:var(--papel)}
+.muted{color:var(--piedra)}
+.dark .muted{color:var(--niebla)}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--lima);color:var(--raiz);border-radius:var(--pill);padding:6px 14px;font:600 14px/1.3 var(--body)}
+.chip.line{background:transparent;border:1.5px dashed currentColor;color:inherit;font-weight:500}
+.kicker{font:500 15px/1.4 var(--body);display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.kicker::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--coral);flex:none}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--lima);color:var(--raiz);padding:10px 16px;border-radius:var(--pill);font-weight:700}
+.skip:focus{top:12px}
+
+/* focus */
+:focus-visible{outline:3px solid var(--raiz);outline-offset:3px;border-radius:6px}
+.dark :focus-visible,.site-nav :focus-visible{outline-color:var(--lima)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:var(--pill);font:700 16px/1.2 var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease}
+.btn.primary{background:var(--coral);color:var(--raiz)}
+.btn.primary:hover{background:#FF7556}
+.btn.ghost{border-color:currentColor;background:transparent;color:inherit}
+.btn.ghost:hover{background:var(--raiz);color:var(--papel);border-color:var(--raiz)}
+.dark .btn.ghost:hover{background:var(--papel);color:var(--raiz);border-color:var(--papel)}
+.btn .arr{transition:transform .18s ease}
+.btn:hover .arr{transform:translateX(3px)}
+.btn:active{transform:scale(.98)}
+
+/* nav */
+.site-nav{position:sticky;top:0;z-index:50;background:var(--raiz);color:var(--papel);border-bottom:1px solid var(--linea)}
+.site-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.logo{display:inline-flex;text-decoration:none;padding:6px 0}
+.logo svg{height:28px;width:auto}
+.nav-links{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
+.nav-links a{display:inline-block;padding:10px 12px;text-decoration:none;font:500 15px/1.2 var(--body);border-radius:var(--pill);position:relative}
+.nav-links a:hover{background:var(--raiz-2)}
+.nav-links a[aria-current="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--lima)}
+.nav-cta{min-height:44px;padding:10px 20px;font-size:15px}
+.menu-btn{display:none;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border-radius:var(--pill);border:2px solid var(--linea-2);background:transparent;color:var(--papel);font:600 15px var(--body);cursor:pointer}
+.menu-btn .bars{width:18px;height:12px;position:relative}
+.menu-btn .bars::before,.menu-btn .bars::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;border-radius:2px;transition:transform .2s ease,top .2s ease}
+.menu-btn .bars::before{top:2px}.menu-btn .bars::after{top:8px}
+.menu-btn[aria-expanded="true"] .bars::before{top:5px;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] .bars::after{top:5px;transform:rotate(-45deg)}
+@media (max-width:1120px){
+  .menu-btn{display:inline-flex}
+  .nav-menu{position:absolute;left:0;right:0;top:68px;background:var(--raiz);border-bottom:1px solid var(--linea);padding:8px var(--gut) 24px}
+  .nav-links{flex-direction:column;align-items:stretch;gap:2px}
+  .nav-links a{display:block;padding:14px 4px;font-size:19px;border-radius:8px}
+  .nav-links a[aria-current="true"]::after{left:4px;right:auto;width:28px;bottom:8px}
+  .nav-menu .nav-cta{margin-top:14px;width:100%}
+  .js .nav-menu:not(.open){display:none}
+}
+@media (min-width:1121px){.nav-menu{display:flex;align-items:center;gap:18px}}
+
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);min-height:calc(100svh - 68px);padding-block:clamp(48px,7vw,96px)}
+.hero h1{font-size:clamp(44px,6.4vw,96px);font-weight:900;letter-spacing:-.035em;line-height:.96;margin:26px 0 30px}
+.hero h1 em{font-style:normal;color:var(--lima)}
+.hero .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--papel)}
+.hero .lead + p{color:var(--niebla)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.signature{font:800 clamp(22px,2.2vw,28px)/1.1 var(--display);font-stretch:112%;color:var(--coral);letter-spacing:-.02em;margin-top:40px}
+.net-wrap{position:relative;height:min(68vh,620px);border-radius:24px;touch-action:pan-y}
+.net-wrap canvas{width:100%;height:100%;cursor:crosshair}
+.net-hint{position:absolute;left:0;bottom:-6px;font:500 13px/1.4 var(--body);color:var(--niebla);display:flex;align-items:center;gap:8px}
+.net-hint i{width:9px;height:9px;border-radius:50%;background:var(--coral);display:inline-block}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-bottom:56px}
+  .net-wrap{height:300px;order:2}
+}
+
+/* intro statement */
+.intro{background:var(--papel)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px);align-items:start}
+.intro .big{font:800 clamp(28px,3.6vw,46px)/1.12 var(--display);font-stretch:112%;letter-spacing:-.02em;margin:0;max-width:none}
+.intro .big mark{background:none;color:var(--coral-p)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.vs div{border-top:2px solid var(--raiz);padding-top:14px}
+.vs b{display:block;font:700 18px/1.3 var(--body);margin-bottom:6px}
+.vs p{font-size:16px;margin:0}
+@media (max-width:800px){.intro .wrap{grid-template-columns:1fr}.vs{grid-template-columns:1fr}}
+
+/* how */
+.how-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(48px,7vw,88px)}
+.how-head p{margin:0;font-size:18px}
+@media (max-width:800px){.how-head{grid-template-columns:1fr}}
+.path{position:relative}.path ol{list-style:none;margin:0;padding:0}
+.path::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:2px;background:var(--borde)}
+.path .fill{position:absolute;left:27px;top:28px;width:2px;height:var(--p,0%);max-height:calc(100% - 56px);background:var(--brote);transition:height .1s linear}
+.step{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);padding-bottom:clamp(48px,7vw,96px);align-items:start}
+.step:last-child{padding-bottom:0}
+.dot{width:56px;height:56px;border-radius:50%;background:var(--papel);border:2px solid var(--raiz);display:grid;place-items:center;font:800 22px/1 var(--display);font-stretch:112%;position:relative;z-index:1;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+.step.on .dot{background:var(--raiz);color:var(--papel)}
+.step.now .dot{background:var(--coral);border-color:var(--coral);color:var(--raiz)}
+.step h3{margin:10px 0 14px}
+.step p{font-size:17px}
+.step .chip.line{margin-top:4px;font-size:13px;color:var(--piedra)}
+.scene{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--r);padding:clamp(20px,2.5vw,28px);min-height:190px}
+.scene .cap{font:500 13px/1.4 var(--body);color:var(--piedra);margin:14px 0 0}
+@media (max-width:860px){.step{grid-template-columns:44px minmax(0,1fr)}.step .scene{grid-column:2}.dot{width:44px;height:44px;font-size:18px}.path::before,.path .fill{left:21px;top:22px}}
+
+/* scene: habits pick */
+.pick{display:flex;flex-wrap:wrap;gap:10px}
+.pick span{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--pill);border:2px solid var(--borde);font-weight:600;font-size:15px}
+.pick span.sel{border-color:var(--raiz);background:var(--raiz);color:var(--papel)}
+.pick span.sel::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lima)}
+/* scene: commitment */
+.pact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pact div{background:var(--papel);border-radius:12px;padding:14px}
+.pact small{display:block;font-size:13px;color:var(--piedra);line-height:1.3;margin-bottom:6px}
+.pact strong{font:800 clamp(20px,2vw,26px)/1.1 var(--display);font-stretch:112%}
+/* scene: week */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center;font:500 13px var(--body);color:var(--piedra)}
+.week i{display:block;aspect-ratio:1;border-radius:50%;border:2px dashed var(--borde);margin:0 auto 6px;width:100%;max-width:40px;transition:background-color .35s ease,border-color .35s ease,transform .35s ease}
+.week i.done{background:var(--brote);border:2px solid var(--brote)}
+.week i.today{background:var(--coral);border:2px solid var(--coral)}
+.js .reveal-on .week i.done{animation:pop .5s both}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+/* scene: group bars */
+.weeks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;height:110px}
+.weeks i{display:block;border-radius:8px;background:var(--brote)}
+.weeks i.cur{background:var(--coral)}
+.weeks i.fut{background:transparent;border:2px dashed var(--borde)}
+.weeks-l{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;font:500 13px var(--body);color:var(--piedra);text-align:center;margin-top:8px}
+
+/* habits */
+.habits-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:40px}
+.habits-top p{margin:0;color:var(--niebla);max-width:40ch}
+.habits-top p strong{color:var(--lima);font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.tab{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:10px 22px 10px 12px;border-radius:var(--pill);border:2px solid var(--linea-2);background:transparent;color:var(--papel);font:600 17px var(--body);cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.tab svg{width:30px;height:30px;flex:none}
+.tab:hover{border-color:var(--papel)}
+.tab[aria-selected="true"]{background:var(--papel);color:var(--raiz);border-color:var(--papel)}
+.panel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);background:var(--raiz-2);border-radius:28px;padding:clamp(24px,4.5vw,60px);border:1px solid var(--linea)}
+.panel + .panel{margin-top:20px}.js .panel + .panel{margin-top:0}
+.js .panel.enter{animation:panelIn .35s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel h3{font-size:clamp(34px,4.6vw,58px);font-weight:900;letter-spacing:-.03em;line-height:1;margin:16px 0 22px}
+.panel .hname{font:600 16px var(--body);color:var(--lima)}
+.panel ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.panel li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:16px;line-height:1.5}
+.panel li::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--lima);margin-top:7px}
+.panel li.pend::before{border-style:dashed;border-color:var(--niebla)}
+.panel li.pend{color:var(--niebla)}
+.meter{align-self:center}
+.meter .num{font:900 clamp(96px,13vw,168px)/.85 var(--display);font-stretch:112%;letter-spacing:-.05em;color:var(--lima)}
+.meter .unit{font:700 clamp(20px,2vw,24px)/1.2 var(--display);font-stretch:112%;margin:14px 0 26px}
+.nodes-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nodes-row i{width:clamp(30px,3.4vw,42px);aspect-ratio:1;border-radius:50%;border:2px dashed var(--linea-2)}
+.nodes-row i.f{background:var(--lima);border:2px solid var(--lima)}
+.nodes-row i.plus{border:2px solid var(--lima);display:grid;place-items:center;font:800 18px var(--display);color:var(--lima);font-style:normal}
+.meter .cap{font:500 14px/1.45 var(--body);color:var(--niebla);margin-top:14px}
+.panel .btn{margin-top:28px}
+@media (max-width:860px){.panel{grid-template-columns:1fr}.meter{order:-1}}
+
+/* money */
+.money .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:start}
+.money h2{margin-bottom:26px}
+.money-lead{font-size:clamp(20px,1.9vw,24px);line-height:1.4;font-weight:500;margin:0}
+.how3{list-style:none;margin:36px 0 0;padding:0}
+.how3 li{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;padding-bottom:30px}
+.how3 li:last-child{padding-bottom:0}
+.how3 li:not(:last-child)::before{content:"";position:absolute;left:25px;top:52px;bottom:0;width:2px;background:var(--raiz)}
+.how3 .n{width:52px;height:52px;border-radius:50%;background:var(--raiz);color:var(--papel);display:grid;place-items:center;font:800 21px/1 var(--display);font-stretch:112%}
+.how3 li:last-child .n{background:var(--coral);color:var(--raiz)}
+.how3 h3{font-size:clamp(22px,2.1vw,26px);margin:11px 0 6px}
+.how3 p{margin:0}
+.analogy{margin:32px 0 0;padding-top:20px;border-top:2px solid var(--raiz);font-weight:500}
+.nudge{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;color:var(--coral-p);font:700 16px/1.35 var(--body);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.nudge:hover{color:var(--raiz)}
+.nudge .arr{transition:transform .18s ease}
+.nudge:hover .arr{transform:translateY(3px)}
+@media (max-width:900px){.money .wrap{grid-template-columns:1fr}}
+.calc{background:var(--raiz);color:var(--papel);border-radius:28px;padding:clamp(22px,3.5vw,40px);position:sticky;top:92px}
+.calc h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:6px}
+.calc>.chip{margin:6px 0 24px}
+.calc fieldset{border:0;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.calc legend{font:600 15px var(--body);margin-bottom:12px;padding:0}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:12px 18px;border-radius:16px;border:2px solid var(--linea-2);cursor:pointer;font-weight:600;transition:border-color .2s ease,background-color .2s ease}
+.opt label:hover{border-color:var(--niebla)}
+.opt .tog{width:44px;height:26px;border-radius:var(--pill);background:var(--linea);position:relative;flex:none;transition:background-color .2s ease}
+.opt .tog::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--papel);transition:transform .2s ease}
+.opt input:checked + label{border-color:var(--lima);background:var(--raiz-2)}
+.opt input:checked + label .tog{background:var(--lima)}
+.opt input:checked + label .tog::after{transform:translateX(18px);background:var(--raiz)}
+.opt input:focus-visible + label{outline:3px solid var(--lima);outline-offset:3px}
+.opt small{display:block;font:500 13px var(--body);color:var(--niebla)}
+.sum{border-top:1px solid var(--linea-2);padding-top:18px}
+.sum .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:8px 0;font-size:17px;font-weight:600}
+.sum small{display:block;font:500 14px/1.4 var(--body);color:var(--niebla)}
+.sum .row b{font:700 20px/1.35 var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum .total{border-top:1px solid var(--linea-2);margin-top:10px;padding-top:18px;align-items:baseline}
+.sum .total b{font:900 clamp(30px,3.4vw,42px)/1 var(--display);font-stretch:112%}
+.sum .empty{margin:0;font-size:17px;font-weight:500}
+.back{background:var(--lima);color:var(--raiz);border-radius:var(--r);padding:18px 20px;margin:16px 0 0;font-size:18px;line-height:1.4;font-weight:500;max-width:none}
+.back strong{display:block;font:800 clamp(20px,2vw,24px)/1.2 var(--display);font-stretch:112%;margin-top:4px}
+.calc .fine{font-size:13px;line-height:1.5;color:var(--niebla);margin:18px 0 0}
+@media (max-width:900px){.calc{position:static}}
+
+/* why: la psicología detrás de NODO */
+.why{border-top:1px solid var(--borde)}
+.why-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(48px,7vw,96px)}
+.why-head h2{font-size:clamp(38px,5.6vw,72px);font-weight:900;letter-spacing:-.035em;line-height:.98}
+.why-head p{font-size:clamp(18px,1.6vw,20px);margin:0}
+@media (max-width:860px){.why-head{grid-template-columns:1fr}}
+.prs{list-style:none;margin:0;padding:0}
+.pr{display:grid;grid-template-columns:clamp(88px,13vw,190px) minmax(0,1fr);gap:clamp(16px,3vw,40px);border-top:2px solid var(--raiz);padding:clamp(28px,4vw,48px) 0 clamp(44px,6vw,72px)}
+.pr-num{position:relative;width:fit-content;padding-right:.18em;font:900 clamp(88px,13vw,190px)/.78 var(--display);font-stretch:112%;letter-spacing:-.05em;color:var(--raiz)}
+.pr-num::after{content:"";position:absolute;width:.16em;height:.16em;border-radius:50%;background:var(--coral);right:0;top:-.04em}
+.pr-tag{display:inline-block;font:600 16px var(--body);color:var(--coral-p);margin-bottom:10px}
+.pr h3{font-size:clamp(28px,3.6vw,48px);font-weight:900;letter-spacing:-.03em;line-height:1.02;margin-bottom:clamp(20px,3vw,32px);max-width:18ch}
+.pr-split{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1.1fr);align-items:stretch}
+.lbl{display:inline-flex;align-items:center;gap:8px;font:700 14px/1 var(--body);margin-bottom:14px}
+.lbl::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid currentColor}
+.pr-idea{padding:6px 0}
+.pr-idea .lbl{color:var(--piedra)}
+.pr-idea p{font-size:18px;line-height:1.55;margin:0}
+.pr-link{position:relative}
+.pr-link::before{content:"";position:absolute;left:0;right:10px;top:50%;height:2px;background:var(--raiz);transform-origin:left;transform:scaleX(var(--k,1));transition:transform .6s ease}
+.pr-link::after{content:"";position:absolute;right:0;top:50%;width:14px;height:14px;margin-top:-6px;border-radius:50%;background:var(--coral);transform:scale(var(--k,1));transition:transform .3s ease .45s}
+.pr-app{background:var(--raiz);color:var(--papel);border-radius:22px;padding:clamp(20px,2.6vw,30px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:start;transition:opacity .5s ease .35s,transform .5s ease .35s}
+.pr-app .lbl{color:var(--lima)}
+.pr-app .lbl::before{background:var(--lima)}
+.pr-app p{font-size:18px;line-height:1.5;margin:0;grid-column:1/-1}
+.pr-app svg{width:clamp(96px,10vw,132px);height:auto}
+.pr-app .chip.line{grid-column:1/-1;justify-self:start;font-size:13px;color:var(--niebla);margin-top:8px}
+.js .pr:not(.in) .pr-link{--k:0}
+.js .pr:not(.in) .pr-app{opacity:0;transform:translateX(-14px)}
+.pr-src{font-size:14px;line-height:1.5;color:var(--piedra);margin:18px 0 0;max-width:none}
+.pr-src a{color:var(--coral-p);font-weight:700;text-underline-offset:3px;white-space:nowrap}
+.pr-src a:hover{color:var(--raiz)}
+.pr-src .sep{margin:0 6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:760px){
+  .pr{grid-template-columns:1fr;gap:6px}
+  .pr-num{font-size:84px}
+  .pr-split{grid-template-columns:1fr;grid-template-rows:auto 44px auto}
+  .pr-link::before{left:22px;right:auto;top:0;bottom:12px;width:2px;height:auto;transform-origin:top;transform:scaleY(var(--k,1))}
+  .pr-link::after{left:16px;right:auto;top:auto;bottom:0;margin:0}
+  .js .pr:not(.in) .pr-app{transform:translateY(-10px)}
+}
+.why-end{margin:clamp(24px,4vw,40px) 0 0;font-size:16px;color:var(--piedra);max-width:60ch}
+
+/* story: caso de éxito */
+.story .kicker::before{background:var(--lima)}
+.story-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.story-head h2{font-size:clamp(42px,6.4vw,88px);font-weight:900;letter-spacing:-.035em;line-height:.96}
+.story-head p{font-size:clamp(18px,1.6vw,20px);margin:0}
+.nums{list-style:none;margin:clamp(48px,7vw,88px) 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px)}
+.nums li{border-top:2px solid var(--linea-2);padding-top:26px}
+.nums .num{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .12em;font:900 clamp(60px,8.2vw,118px)/.9 var(--display);font-stretch:112%;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--lima)}
+.nums .num small{font-size:.26em;letter-spacing:-.02em}
+.nums p{font-size:18px;line-height:1.4;margin:16px 0 0;max-width:24ch}
+.board{margin:clamp(48px,6vw,80px) 0 0}
+.board h3{font-size:clamp(22px,2.2vw,30px)}
+.board figcaption{font-size:18px;line-height:1.4;margin:10px 0 22px}
+.board-open{display:block;width:100%;padding:0;border:0;border-radius:20px;overflow:hidden;background:#fff;cursor:zoom-in}
+.board-open img{display:block;width:100%;height:auto}
+.board-zoom{width:min(96vw,1500px);max-width:none;max-height:92vh;padding:0;border:0;border-radius:20px;background:#fff;overflow:auto}
+.board-zoom::backdrop{background:rgba(17,36,30,.85)}
+.board-zoom img{display:block;width:100%;min-width:1300px;height:auto}
+.board-zoom form{position:sticky;top:0;left:0;padding:10px;background:#fff}
+.board-zoom button{min-height:44px;padding:0 20px;border:0;border-radius:var(--pill);background:var(--raiz);color:var(--papel);font:600 16px var(--body,inherit);cursor:pointer}
+.wins{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:clamp(48px,6vw,80px)}
+.wins ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.wins li{border:2px solid var(--linea-2);border-radius:var(--pill);padding:12px 20px;font-weight:600;line-height:1.3}
+.wins li:first-child{border-color:var(--papel);background:var(--papel);color:var(--raiz);font-weight:700}
+.moral{background:var(--lima);color:var(--raiz);border-radius:28px;padding:clamp(28px,5vw,64px);margin-top:clamp(40px,5vw,64px)}
+.moral h3{font-size:clamp(34px,5.6vw,76px);font-weight:900;letter-spacing:-.035em;line-height:.98}
+.moral p{font-size:clamp(18px,1.7vw,21px);font-weight:500;line-height:1.4;margin:22px 0 0}
+.story-fine{font-size:14px;color:var(--niebla);margin:22px 0 0}
+@media (max-width:860px){.story-head{grid-template-columns:1fr}}
+@media (max-width:760px){.nums{grid-template-columns:1fr;gap:36px}.nums .num{font-size:96px}.nums .num small{font-size:30px}.nums p{max-width:none;margin-top:12px}}
+
+/* about */
+.about{background:var(--coral);color:var(--raiz)}
+.about :focus-visible{outline-color:var(--raiz)}
+.about-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.about h2{font-size:clamp(42px,6.4vw,88px);font-weight:900;letter-spacing:-.035em;line-height:.96}
+.about .kicker::before{background:var(--raiz)}
+.about p{font-size:18px}
+.about .creed{font:800 clamp(22px,2.4vw,30px)/1.18 var(--display);font-stretch:112%;letter-spacing:-.015em;border-top:3px solid var(--raiz);padding-top:22px;margin-top:30px}
+@media (max-width:860px){.about-top{grid-template-columns:1fr}}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,80px);margin-top:clamp(56px,8vw,112px);align-items:start}
+.person{margin:0}
+.ph{position:relative;border-radius:24px;overflow:hidden}
+.portrait{position:relative;aspect-ratio:4/5;background:var(--raiz);display:grid;place-items:center;cursor:pointer}
+.portrait svg{width:42%;height:auto;transition:transform .35s ease}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+@media (hover:hover){.ph:hover .portrait img{transform:scale(1.03)}}
+.portrait .chip{position:absolute;left:18px;top:18px}
+.bio{position:absolute;left:14px;right:14px;bottom:14px;background:var(--papel);color:var(--raiz);border-radius:18px;padding:clamp(18px,2.2vw,26px);padding-right:56px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s;max-height:calc(100% - 28px);overflow:auto}
+.bio p{font-size:16px!important;line-height:1.55;margin:0 0 14px;max-width:none}
+.bio a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:var(--pill);background:var(--raiz);color:var(--papel);font:700 15px/1.2 var(--body);text-decoration:none}
+.bio a:hover{background:var(--coral);color:var(--raiz)}
+.bio :focus-visible{outline-color:var(--raiz)}
+.bio-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--raiz);font:400 26px/1 var(--body);cursor:pointer}
+.bio-x:hover{background:#E8E3D9}
+.person.open .bio{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .22s ease,visibility 0s}
+@media (hover:hover){
+  .ph:hover .bio{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease .08s,transform .22s ease .08s,visibility 0s .08s}
+  .ph:hover .portrait svg{transform:scale(.92) translateY(-18%)}
+}
+.person.open .portrait svg{transform:scale(.92) translateY(-18%)}
+.person figcaption{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px;margin-top:22px}
+.person h3{font-size:clamp(32px,3.8vw,52px);font-weight:900;letter-spacing:-.03em;line-height:1;margin:0 0 6px}
+.person .full{font:500 15px/1.4 var(--body);margin:0}
+.meet{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px;border-radius:var(--pill);border:2px solid var(--raiz);background:transparent;color:var(--raiz);font:700 15px var(--body);cursor:pointer;transition:background-color .18s ease,color .18s ease}
+.meet:hover,.person.open .meet{background:var(--raiz);color:var(--coral)}
+.meet i{font-style:normal;font-size:20px;line-height:1;transition:transform .2s ease}
+.person.open .meet i{transform:rotate(45deg)}
+@media (max-width:700px){.people{grid-template-columns:1fr;gap:48px}.bio{left:10px;right:10px;bottom:10px;max-height:calc(100% - 20px)}}
+.about-sym{display:flex;align-items:center;gap:16px;font:600 15px var(--body);margin-top:clamp(40px,6vw,72px)}
+.about-sym svg{width:48px;height:48px}
+
+/* final */
+.final{position:relative;overflow:hidden}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.final h2{font-size:clamp(42px,6.6vw,88px);font-weight:900;letter-spacing:-.035em;line-height:.98;margin-bottom:26px}
+.final p{font-size:19px;color:var(--niebla)}
+.final .net-wrap{height:min(52vh,460px)}
+.final .deadline{font-size:17px;color:var(--papel);margin:16px 0 0}
+.keys{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.5vw,48px)}
+.keys li{border-top:2px solid var(--linea-2);padding-top:20px}
+.keys span{display:block;font-size:17px;color:var(--papel)}
+.keys strong{display:block;margin-top:8px;font:800 clamp(28px,3.4vw,44px)/1.05 var(--display);font-stretch:112%;letter-spacing:-.03em;color:var(--lima);text-wrap:balance}
+.keys small{display:block;margin-top:12px;font-size:16px;color:var(--niebla)}
+@media (max-width:860px){.final .wrap{grid-template-columns:1fr}.final .net-wrap{height:240px;order:1}}
+@media (max-width:640px){.keys{grid-template-columns:1fr;gap:28px}.keys strong{font-size:36px}}
+
+/* participar */
+.join{background:var(--papel)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.join h2{font-size:clamp(30px,4vw,48px);margin-bottom:20px}
+.moves{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:14px;font-size:18px}
+.moves b{display:block;font:700 22px/1.2 var(--display);font-stretch:112%}
+.tally iframe{display:block;width:100%;border:0}
+.todo{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.todo li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.todo li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;border:2px dashed var(--piedra);margin-top:7px}
+.dev{border:2px dashed var(--coral-p);border-radius:var(--r);padding:22px;background:var(--blanco);align-self:start}
+.dev strong{display:block;color:var(--coral-p);font:700 15px var(--body);margin-bottom:8px}
+.dev p{font-size:15px;margin-bottom:.6em}
+.dev code{font:500 14px/1.4 ui-monospace,Menlo,monospace;background:var(--papel);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+@media (max-width:860px){.join .wrap{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--raiz);color:var(--papel);padding:56px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:end}
+footer .logo svg{height:34px}
+footer .sig{font:800 22px var(--display);font-stretch:112%;color:var(--coral);margin:18px 0 0}
+footer nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0}
+footer nav a{display:inline-block;padding:8px 0;font-size:15px;text-decoration:none}
+footer nav a:hover{text-decoration:underline}
+footer .legal{flex-basis:100%;font-size:13px;color:var(--niebla);border-top:1px solid var(--linea);padding-top:20px;margin:0;max-width:none}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .js .pr:not(.in) .pr-app{opacity:1;transform:none}
+  .js .pr:not(.in) .pr-link{--k:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Logo negativo (sobre Raíz). Símbolo y logotipo del brand book v1. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-neg" viewBox="0 0 455 100"><g transform="scale(1.5625)"><path d="M11 51 L37 46 L48 16 Z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/><circle cx="11" cy="51" r="7" fill="#FFFFFF"/><circle cx="37" cy="46" r="9" fill="#FFFFFF"/><circle cx="48" cy="16" r="12" fill="#FF5A36"/></g><g transform="translate(141.4 14) scale(.72)" fill="#FFFFFF"><path d="M0 100V0h22l36 60V0h22v100H58L22 40v60z"/><circle cx="145" cy="50" r="39" fill="none" stroke="#FFFFFF" stroke-width="22"/><path fill-rule="evenodd" d="M213 0h37a50 50 0 0 1 0 100h-37zM235 22h15a28 28 0 0 1 0 56h-15z"/><circle cx="360" cy="50" r="39" fill="none" stroke="#FFFFFF" stroke-width="22"/></g></symbol>
+</svg>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="NODO, ir al inicio"><svg viewBox="0 0 455 100" role="img" aria-hidden="true"><use href="#logo-neg"/></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menú</button>
+    <nav class="nav-menu" id="menu" aria-label="Principal">
+      <ul class="nav-links">
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#habitos">Hábitos</a></li>
+        <li><a href="#por-que-funciona">Por qué funciona</a></li>
+        <li><a href="#historia">Nuestra historia</a></li>
+        <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
+      </ul>
+      <a class="btn primary nav-cta" href="#participar">Quiero participar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- HERO -->
+<section class="hero dark" id="inicio" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <span class="chip">Una comunidad. Seis semanas. Un camino compartido.</span>
+      <h1 id="hero-title">No tienes que crecer en solitario.</h1>
+      <p class="lead">Construir hábitos es más fácil de sostener cuando tienes un compromiso claro y personas que te acompañan.</p>
+      <p>En NODO nos reunimos para trabajar en nuestra marca personal, movernos y aprender. Durante seis semanas, convertimos nuestras intenciones en acciones.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#participar">Quiero participar <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#como-funciona">Conoce cómo funciona</a>
+      </div>
+      <p class="signature" lang="en">Growth is better together.</p>
+    </div>
+    <div class="net-wrap" aria-hidden="true">
+      <canvas id="net-hero"></canvas>
+      <span class="net-hint"><i></i>Tú. Mueve el cursor o toca para conectar.</span>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIA -->
+<section class="intro band" aria-labelledby="intro-title">
+  <div class="wrap">
+    <div class="kicker rv">Qué es NODO</div>
+    <div>
+      <h2 id="intro-title" class="big rv">NODO es una comunidad de crecimiento: personas que eligen sus propios compromisos y se acompañan para cumplirlos.</h2>
+      <div class="vs rv">
+        <div><b>Por tu cuenta</b><p>La intención depende solo de tu fuerza de voluntad, y nadie más sabe si la sostuviste.</p></div>
+        <div><b>En NODO</b><p>Un compromiso concreto, un registro de lo que haces y un grupo que comparte el camino. No es una competencia: cada quien cumple lo suyo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="band" id="como-funciona" aria-labelledby="how-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="how-head">
+      <h2 id="how-title" class="rv">Tu compromiso es personal. El camino es compartido.</h2>
+      <p class="muted rv">Durante seis semanas, eliges los hábitos en los que quieres participar, registras tus actividades y compartes el proceso con una comunidad que también quiere crecer.</p>
+    </div>
+    <div class="path" id="path"><span class="fill" aria-hidden="true"></span>
+    <ol>
+      <li class="step">
+        <span class="dot" aria-hidden="true">1</span>
+        <div><h3>Elige tus hábitos</h3><p>Participa en marca personal, ejercicio o aprendizaje. Tú eliges en cuáles quieres comprometerte: uno, dos o los tres.</p></div>
+        <div class="scene rv" aria-hidden="true">
+          <div class="pick"><span class="sel">Marca personal</span><span>Ejercicio</span><span class="sel">Aprendizaje</span></div>
+          <p class="cap">Ejemplo: alguien que elige dos de los tres hábitos.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="dot" aria-hidden="true">2</span>
+        <div><h3>Asume tu compromiso</h3><p>Cada hábito tiene una frecuencia semanal y un depósito independiente. Es una forma de tomarte en serio eso que quieres construir.</p></div>
+        <div class="scene rv" aria-hidden="true">
+          <div class="pact"><div><small>Frecuencia de aprendizaje</small><strong>4 por semana</strong></div><div><small>Depósito del hábito</small><strong><span data-price="dep">$250.000</span></strong></div></div>
+          <p class="cap">Cada hábito que eliges suma su propio compromiso y su propio depósito.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="dot" aria-hidden="true">3</span>
+        <div><h3>Hazlo y regístralo</h3><p>Realiza las actividades de los hábitos que elegiste y comparte la evidencia. La idea es hacerlo a través de un chatbot de WhatsApp.</p><span class="chip line">El chatbot está en planificación</span></div>
+        <div class="scene rv" aria-hidden="true">
+          <div class="week"><span><i class="done"></i>L</span><span><i class="done"></i>M</span><span><i></i>M</span><span><i class="done"></i>J</span><span><i class="today"></i>V</span><span><i></i>S</span><span><i></i>D</span></div>
+          <p class="cap">Cada actividad registrada es un punto más en tu semana.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="dot" aria-hidden="true">4</span>
+        <div><h3>Sigue tu progreso en comunidad</h3><p>Un tablero permitirá visualizar el avance de los participantes. La idea no es compararnos, sino acompañarnos y mantener presentes nuestros compromisos.</p><span class="chip line">El tablero está en planificación</span></div>
+        <div class="scene rv" aria-hidden="true">
+          <div class="weeks"><i style="height:100%"></i><i style="height:100%"></i><i class="cur" style="height:100%"></i><i class="fut" style="height:100%"></i><i class="fut" style="height:100%"></i><i class="fut" style="height:100%"></i></div>
+          <div class="weeks-l"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+          <p class="cap">Ilustración del concepto: semanas vividas, semana actual y semanas por venir. Sin rankings. No son datos reales.</p>
+        </div>
+      </li>
+    </ol></div>
+    <p style="margin-top:56px"><a class="btn ghost" href="#habitos">Explorar los hábitos <span class="arr" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- HÁBITOS -->
+<section class="band dark" id="habitos" aria-labelledby="habits-title">
+  <div class="wrap">
+    <div class="habits-top">
+      <h2 id="habits-title" class="rv">Tres formas de crecer.<br>Tú eliges por dónde empezar.</h2>
+      <p class="rv"><strong>No tienes que elegir los tres.</strong> Participa en uno, dos o en todos; cada hábito es un compromiso independiente.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Hábitos de NODO" hidden>
+      <button class="tab" role="tab" id="t-marca" aria-controls="p-marca" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg>Marca personal</button>
+      <button class="tab" role="tab" id="t-ejercicio" aria-controls="p-ejercicio" aria-selected="false" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="2"/><path d="M6 21l3.5-6 3 2.5V22M9.5 15l1.5-6 4 3h3M11 9H7l-2 3"/></svg>Ejercicio</button>
+      <button class="tab" role="tab" id="t-aprendizaje" aria-controls="p-aprendizaje" aria-selected="false" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 7v13"/><circle cx="17.5" cy="10.5" r="1.5"/></svg>Aprendizaje</button>
+    </div>
+
+    <article class="panel" id="p-marca" role="tabpanel" aria-labelledby="t-marca" tabindex="0">
+      <div>
+        <span class="hname">Marca personal</span>
+        <h3>Comparte lo que sabes.</h3>
+        <p>Haz visibles tus ideas, habilidades y experiencia. Aquí no medimos tu progreso por likes o alcance. Lo medimos por aparecer y compartir.</p>
+        <ul>
+          <li>Cinco publicaciones por semana.</li>
+          <li>Cuenta como máximo una publicación por día.</li>
+          <li>Plataformas contempladas: TikTok, LinkedIn o Instagram.</li>
+          <li>No se miden likes ni alcance.</li>
+        </ul>
+        <button class="btn primary" type="button" data-add="marca">Calcular con este hábito <span class="arr" aria-hidden="true">↓</span></button>
+      </div>
+      <div class="meter" aria-hidden="true">
+        <div class="num">5</div>
+        <div class="unit">publicaciones por semana</div>
+        <div class="nodes-row"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div>
+        <p class="cap">Cinco de siete días, una por día como máximo.</p>
+      </div>
+    </article>
+
+    <article class="panel" id="p-ejercicio" role="tabpanel" aria-labelledby="t-ejercicio" tabindex="0">
+      <div>
+        <span class="hname">Ejercicio</span>
+        <h3>Haz espacio para moverte.</h3>
+        <p>Comprométete con cuatro actividades por semana para cuidar tu cuerpo y hacer del ejercicio parte de tu vida.</p>
+        <ul>
+          <li>Cuatro actividades por semana.</li>
+          <li>La propuesta actual contempla al menos 30 minutos de alta intensidad por actividad.</li>
+          <li class="pend">Los criterios de intensidad, las alternativas y las excepciones por salud están pendientes de revisión. No es una recomendación médica.</li>
+        </ul>
+        <button class="btn primary" type="button" data-add="ejercicio">Calcular con este hábito <span class="arr" aria-hidden="true">↓</span></button>
+      </div>
+      <div class="meter" aria-hidden="true">
+        <div class="num">4</div>
+        <div class="unit">actividades por semana</div>
+        <div class="nodes-row"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div>
+        <p class="cap">Propuesta actual, en revisión.</p>
+      </div>
+    </article>
+
+    <article class="panel" id="p-aprendizaje" role="tabpanel" aria-labelledby="t-aprendizaje" tabindex="0">
+      <div>
+        <span class="hname">Aprendizaje</span>
+        <h3>Aprende algo. Compártelo.</h3>
+        <p>Dedica tiempo a aprender y comparte un resumen o una idea de lo que descubriste. Pueden ser libros, podcasts, videos, cursos o artículos.</p>
+        <ul>
+          <li>Al menos cuatro piezas de contenido por semana.</li>
+          <li>Compartes un resumen o las ideas de lo que aprendiste.</li>
+          <li class="pend">Los criterios específicos para cada tipo de recurso están por definirse.</li>
+        </ul>
+        <button class="btn primary" type="button" data-add="aprendizaje">Calcular con este hábito <span class="arr" aria-hidden="true">↓</span></button>
+      </div>
+      <div class="meter" aria-hidden="true">
+        <div class="num">4+</div>
+        <div class="unit">piezas de contenido por semana</div>
+        <div class="nodes-row"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="plus">+</i></div>
+        <p class="cap">Como mínimo cuatro; puedes aprender más.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- COMPROMISO ECONÓMICO -->
+<section class="band money" id="compromiso" aria-labelledby="money-title">
+  <div class="wrap">
+    <div>
+      <div class="kicker rv">El compromiso económico</div>
+      <h2 id="money-title" class="rv">Un compromiso que se toma en serio.</h2>
+      <p class="money-lead rv">Pagas un acceso y dejas un depósito. Si cumples, te devolvemos el depósito.</p>
+      <ol class="how3 rv">
+        <li><span class="n" aria-hidden="true">1</span><div><h3>Dejas un depósito.</h3><p><span data-price="dep">$250.000</span> por cada hábito, al empezar.</p></div></li>
+        <li><span class="n" aria-hidden="true">2</span><div><h3>Cumples tus actividades.</h3><p>Durante las 6 semanas.</p></div></li>
+        <li><span class="n" aria-hidden="true">3</span><div><h3>Recuperas tu dinero.</h3><p>Si cumples todo, te lo devolvemos completo. Por cada actividad que te falte, se descuenta una parte.</p></div></li>
+      </ol>
+      <p class="analogy rv">Funciona como el depósito de un arriendo: lo dejas al inicio y lo recuperas si cumples.</p>
+      <a class="nudge rv" href="#principio-compromiso">¿Por qué un depósito? Mira los estudios <span class="arr" aria-hidden="true">↓</span></a>
+    </div>
+
+    <form class="calc" id="calc" aria-labelledby="calc-title" onsubmit="return false">
+      <h3 id="calc-title">Calcula tu compromiso</h3>
+      <span class="chip">Precios en revisión</span>
+      <fieldset>
+        <legend>¿Cuántos hábitos quieres?</legend>
+        <div class="opt"><input type="checkbox" id="c-marca" value="marca"><label for="c-marca"><span>Marca personal<small>5 publicaciones por semana</small></span><span class="tog" aria-hidden="true"></span></label></div>
+        <div class="opt"><input type="checkbox" id="c-ejercicio" value="ejercicio"><label for="c-ejercicio"><span>Ejercicio<small>4 actividades por semana</small></span><span class="tog" aria-hidden="true"></span></label></div>
+        <div class="opt"><input type="checkbox" id="c-aprendizaje" value="aprendizaje"><label for="c-aprendizaje"><span>Aprendizaje<small>4 o más piezas por semana</small></span><span class="tog" aria-hidden="true"></span></label></div>
+      </fieldset>
+      <div class="sum" aria-live="polite" aria-atomic="true" id="sum">
+        <p class="empty" id="empty">Elige al menos un hábito para ver tu total</p>
+        <div id="res" hidden>
+          <div class="row"><span>Acceso<small>No se devuelve</small></span><b id="acc"></b></div>
+          <div class="row"><span>Depósito<small>Se devuelve si cumples</small></span><b id="dep"></b></div>
+          <div class="row total"><span>Total al empezar</span><b id="tot"></b></div>
+          <p class="back">Si cumples todo, te devolvemos <span id="back"></span>. <strong>Tu costo real: solo <span id="real"></span>.</strong></p>
+        </div>
+      </div>
+      <p class="fine">Simulación informativa en COP. No es un pago ni una inscripción. Condiciones finales por confirmar.</p>
+    </form>
+  </div>
+</section>
+
+<!-- POR QUÉ FUNCIONA -->
+<section class="band why" id="por-que-funciona" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="why-head">
+      <div>
+        <div class="kicker rv">La psicología detrás de NODO</div>
+        <h2 id="why-title" class="rv">No se trata solo de fuerza de voluntad.</h2>
+      </div>
+      <p class="rv">Construir hábitos puede ser más fácil cuando tienes un compromiso claro, haces seguimiento a tu progreso y compartes el camino con otras personas. Estas son algunas de las ideas que inspiran el diseño de NODO.</p>
+    </div>
+
+    <ol class="prs">
+      <li class="pr">
+        <div class="pr-num" aria-hidden="true">1</div>
+        <div>
+          <span class="pr-tag">Haz visible tu progreso</span>
+          <h3>Lo que registras, no lo pierdes de vista.</h3>
+          <div class="pr-split">
+            <div class="pr-idea"><span class="lbl">La idea</span><p>Hacer seguimiento a tus avances te ayuda a saber dónde estás y a mantener presente lo que quieres lograr. Un metaanálisis de estudios experimentales encontró que promover este seguimiento puede favorecer el cumplimiento de objetivos.</p></div>
+            <div class="pr-link" aria-hidden="true"></div>
+            <div class="pr-app">
+              <span class="lbl">En NODO</span>
+              <svg viewBox="0 0 132 24" aria-hidden="true"><path d="M10 12H122" stroke="#3D5E52" stroke-width="2"/><circle cx="10" cy="12" r="7" fill="#1E9E68"/><circle cx="32.4" cy="12" r="7" fill="#1E9E68"/><circle cx="54.8" cy="12" r="8" fill="#FF5A36"/><g fill="#11241E" stroke="#B9C6BF" stroke-width="1.5" stroke-dasharray="2 2"><circle cx="77.2" cy="12" r="6.5"/><circle cx="99.6" cy="12" r="6.5"/><circle cx="122" cy="12" r="6.5"/></g></svg>
+              <p>Registras tus actividades, y la experiencia contempla un tablero para ver tu progreso durante las seis semanas.</p>
+              <span class="chip line">El tablero está en planificación</span>
+            </div>
+          </div>
+          <p class="pr-src">Harkin y colaboradores, 2016 · <a href="https://pubmed.ncbi.nlm.nih.gov/26479070/" target="_blank" rel="noopener">Ver estudio<span class="sr"> de Harkin y colaboradores, 2016 (abre en una pestaña nueva)</span> ↗</a></p>
+        </div>
+      </li>
+
+      <li class="pr" id="principio-compromiso">
+        <div class="pr-num" aria-hidden="true">2</div>
+        <div>
+          <span class="pr-tag">Dale peso a tu compromiso</span>
+          <h3>Un compromiso concreto se toma en serio.</h3>
+          <div class="pr-split">
+            <div class="pr-idea"><span class="lbl">La idea</span><p>La psicología ha estudiado cómo la posibilidad de perder algo puede influir en nuestras decisiones. Esa idea inspira una forma de hacer que el compromiso tenga una consecuencia tangible.</p></div>
+            <div class="pr-link" aria-hidden="true"></div>
+            <div class="pr-app">
+              <span class="lbl">En NODO</span>
+              <svg viewBox="0 0 132 40" aria-hidden="true"><path d="M14 26 L56 20 L100 20" stroke="#3D5E52" stroke-width="2" fill="none"/><circle cx="14" cy="26" r="6" fill="#F7F4EE"/><circle cx="56" cy="20" r="8" fill="#F7F4EE"/><circle cx="100" cy="20" r="17" fill="none" stroke="#DDF46B" stroke-width="2"/><circle cx="100" cy="20" r="11" fill="#FF5A36"/></svg>
+              <p>Por cada hábito que eliges, dejas un depósito. Si cumples completamente, lo recuperas al finalizar el reto; si faltan actividades, se descuenta una parte proporcional.</p>
+            </div>
+          </div>
+          <p class="pr-src">Kahneman y Tversky, 1979 · <a href="https://jstor.econometricsociety.org/publications/econometrica/1979/03/01/prospect-theory-analysis-decision-under-risk" target="_blank" rel="noopener">Ver estudio<span class="sr"> de Kahneman y Tversky, 1979 (abre en una pestaña nueva)</span> ↗</a><span class="sep" aria-hidden="true">/</span> También se han estudiado incentivos y depósitos para la actividad física · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11042509/" target="_blank" rel="noopener">Ver estudio de 2022<span class="sr"> sobre incentivos y depósitos para la actividad física (abre en una pestaña nueva)</span> ↗</a></p>
+        </div>
+      </li>
+
+      <li class="pr">
+        <div class="pr-num" aria-hidden="true">3</div>
+        <div>
+          <span class="pr-tag">Comparte el camino</span>
+          <h3>Es distinto cuando alguien te acompaña.</h3>
+          <div class="pr-split">
+            <div class="pr-idea"><span class="lbl">La idea</span><p>El apoyo de otras personas se ha relacionado con la forma en que sentimos que avanzamos hacia nuestras metas. Compartir un compromiso también puede ayudarte a mantenerlo presente.</p></div>
+            <div class="pr-link" aria-hidden="true"></div>
+            <div class="pr-app">
+              <span class="lbl">En NODO</span>
+              <svg viewBox="0 0 132 48" aria-hidden="true"><g stroke="#3D5E52" stroke-width="2" fill="none"><path d="M12 34 L40 12 L66 30 L92 10 L120 32 M40 12 L92 10 M12 34 L66 30 L120 32 M66 30 L66 30"/></g><circle cx="12" cy="34" r="6" fill="#F7F4EE"/><circle cx="40" cy="12" r="6" fill="#F7F4EE"/><circle cx="92" cy="10" r="6" fill="#F7F4EE"/><circle cx="120" cy="32" r="6" fill="#F7F4EE"/><circle cx="66" cy="30" r="9" fill="#FF5A36"/></svg>
+              <p>Formas parte de una comunidad de personas que también quieren crecer. La idea es compartir el progreso y acompañarnos, sin competir entre nosotros.</p>
+            </div>
+          </div>
+          <p class="pr-src">Vowels y Carnelley, 2022 · <a href="https://www.ovid.com/journals/ejsp/fulltext/10.1002/ejsp.2846~partner-support-and-goal-outcomes-a-multilevel-metaanalysis" target="_blank" rel="noopener">Ver estudio<span class="sr"> de Vowels y Carnelley, 2022 (abre en una pestaña nueva)</span> ↗</a><span class="sep" aria-hidden="true">/</span> Investigó el apoyo entre parejas y cómo se relaciona con la percepción de avance hacia las metas.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="why-end rv">Estas ideas inspiran nuestro diseño; no garantizan un resultado. Lo que sí te ofrecemos es una estructura para trabajar en tus hábitos, acompañado.</p>
+  </div>
+</section>
+
+<!-- NUESTRA HISTORIA: caso de éxito -->
+<section class="band dark story" id="historia" aria-labelledby="story-title">
+  <div class="wrap">
+    <div class="story-head">
+      <div>
+        <div class="kicker rv">Caso de éxito</div>
+        <h2 id="story-title" class="rv">Ya lo probamos. Funcionó.</h2>
+      </div>
+      <p class="rv">Hicimos un reto con amigos y personas cercanas: publicar en LinkedIn 5 veces por semana, durante 5 semanas. Cada uno puso dinero en juego y llevamos el registro juntos. El objetivo: convertir publicar en un hábito.</p>
+    </div>
+
+    <!-- Cifras: cambia el texto .sr, el texto visible y data-count. -->
+    <ul class="nums" id="nums">
+      <li><div class="num"><span class="sr">96%</span><span aria-hidden="true" data-count="96" data-post="%">96%</span></div><p>de cumplimiento en las publicaciones</p></li>
+      <li><div class="num"><span class="sr">11</span><span aria-hidden="true" data-count="11">11</span> <small>personas</small></div><p>publicaron en LinkedIn 5 semanas seguidas</p></li>
+      <li><div class="num"><span class="sr">+260</span><span aria-hidden="true" data-count="260" data-pre="+">+260</span></div><p>posts publicados en total</p></li>
+    </ul>
+
+    <figure class="board rv">
+      <h3>El leaderboard real del reto</h3>
+      <figcaption>9 de las 11 personas completaron sus 25 publicaciones.</figcaption>
+      <button type="button" class="board-open" id="board-open" aria-label="Ampliar el leaderboard del reto">
+        <picture>
+          <source media="(max-width:760px)" srcset="img/leaderboard-movil.jpg" width="905" height="3215">
+          <img src="img/leaderboard.jpg" width="2698" height="1096" loading="lazy" alt="Leaderboard del reto: 11 personas durante 5 semanas. Nueve completaron 25 de 25 publicaciones y dos completaron 20 de 25.">
+        </picture>
+      </button>
+      <dialog class="board-zoom" id="board-zoom" aria-label="Leaderboard del reto ampliado">
+        <form method="dialog"><button>Cerrar</button></form>
+        <img src="img/leaderboard.jpg" width="2698" height="1096" loading="lazy" alt="Leaderboard del reto ampliado, con el avance semanal de cada persona.">
+      </dialog>
+    </figure>
+
+    <div class="wins rv">
+      <h3>Lo que lograron</h3>
+      <ul><li>+1M de impresiones</li><li>Reuniones agendadas</li><li>Leads potenciales</li><li>Alianzas</li></ul>
+    </div>
+
+    <div class="moral rv">
+      <h3>No solo publicaron. Construyeron el hábito.</h3>
+      <p>Eso es lo que NODO lleva ahora a marca personal, ejercicio y aprendizaje.</p>
+    </div>
+    <p class="story-fine">El reto se llamó LinkedIn Partners. Tenía sus propias reglas; NODO tiene las suyas.</p>
+  </div>
+</section>
+
+<!-- SOBRE NOSOTROS -->
+<section class="band about" id="sobre-nosotros" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="about-top">
+      <div>
+        <div class="kicker rv">Sobre nosotros</div>
+        <h2 id="about-title" class="rv">Dos personas, una idea compartida.</h2>
+      </div>
+      <div class="rv">
+        <p>Creemos que crecer no tiene por qué ser un camino en solitario. NODO nace del deseo de reunir a personas que quieren comprometerse con sus hábitos y acompañarse mientras lo hacen.</p>
+        <p>No buscamos personas perfectas. Buscamos personas dispuestas a comprometerse con su proceso y a acompañar el de otras.</p>
+        <p class="creed">Aquí no competimos entre nosotros. Si todas las personas cumplen sus compromisos, todas ganan.</p>
+      </div>
+    </div>
+
+    <div class="people">
+      <figure class="person rv" id="p-daniel">
+        <div class="ph">
+          <div class="portrait"><img src="img/daniel.jpg" alt="Retrato de Daniel González" width="800" height="1000" loading="lazy"></div>
+          <div class="bio" id="bio-daniel" role="region" aria-label="Sobre Daniel">
+            <p>Head of Strategy &amp; Programs en Makers Fellowship y profesor universitario. Daniel trabaja en la intersección entre educación, estrategia y desarrollo de personas. Cree en el valor de compartir compromisos y acompañarnos para avanzar hacia nuestras metas.</p>
+            <a href="https://www.linkedin.com/in/jos%C3%A9-daniel-gonz%C3%A1lez-calvo/" target="_blank" rel="noopener">Conoce a Daniel en LinkedIn<span class="sr"> (abre en una pestaña nueva)</span> <span aria-hidden="true">↗</span></a>
+            <button class="bio-x" type="button" aria-label="Cerrar la biografía de Daniel">×</button>
+          </div>
+        </div>
+        <figcaption>
+          <div><h3>Daniel González</h3><p class="full">José Daniel González Calvo</p></div>
+          <button class="meet" type="button" aria-expanded="false" aria-controls="bio-daniel">Conoce a Daniel <i aria-hidden="true">+</i></button>
+        </figcaption>
+      </figure>
+      <figure class="person rv" id="p-sebas">
+        <div class="ph">
+          <div class="portrait"><img src="img/sebas.jpg" alt="Retrato de Sebas Martínez" width="800" height="1000" loading="lazy"></div>
+          <div class="bio" id="bio-sebas" role="region" aria-label="Sobre Sebas">
+            <p>Cofundador de The Workflow Company y embajador de Notion. A Sebas le interesa crear sistemas que ayuden a las personas a pasar de las ideas a la acción. Después de experimentar con un reto de publicación junto a amigos, comenzó a explorar cómo la comunidad puede ayudarnos a construir hábitos.</p>
+            <a href="https://www.linkedin.com/in/sebasmartinezhoyos/" target="_blank" rel="noopener">Conoce a Sebas en LinkedIn<span class="sr"> (abre en una pestaña nueva)</span> <span aria-hidden="true">↗</span></a>
+            <button class="bio-x" type="button" aria-label="Cerrar la biografía de Sebas">×</button>
+          </div>
+        </div>
+        <figcaption>
+          <div><h3>Sebas Martínez</h3><p class="full">Sebastián Martínez Hoyos</p></div>
+          <button class="meet" type="button" aria-expanded="false" aria-controls="bio-sebas">Conoce a Sebas <i aria-hidden="true">+</i></button>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="about-sym rv">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 51 L37 46 L48 16 Z" fill="none" stroke="#11241E" stroke-width="5" stroke-linejoin="round"/><circle cx="11" cy="51" r="7" fill="#11241E"/><circle cx="37" cy="46" r="9" fill="#11241E"/><circle cx="48" cy="16" r="12" fill="#FFFFFF"/></svg>
+      <span lang="en">You don't have to grow alone.</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="band dark final" aria-labelledby="final-title">
+  <div class="wrap">
+    <div>
+      <h2 id="final-title" class="rv">El siguiente paso no tienes que darlo solo.</h2>
+      <p class="rv">Elige lo que quieres construir y comparte el camino con un grupo de máximo 25 personas.</p>
+      <p class="rv" style="margin-top:30px"><a class="btn primary" href="#participar">Quiero participar <span class="arr" aria-hidden="true">→</span></a></p>
+      <p class="deadline rv">Postulaciones abiertas hasta el <time datetime="2027-01-04">lunes 4 de enero</time></p>
+      <p class="signature" lang="en">Growth is better together.</p>
+    </div>
+    <div class="net-wrap" aria-hidden="true"><canvas id="net-final"></canvas></div>
+    <ul class="keys rv" aria-label="Fechas clave y cupos">
+      <li><span>Fecha límite para postularte</span><strong><time datetime="2027-01-04">Lunes 4 de enero, 2027</time></strong></li>
+      <li><span>Kick-off virtual</span><strong><time datetime="2027-01-10">Domingo 10 de enero, 2027</time></strong><small data-kickoff-time>Hora por confirmar</small></li>
+      <li><span>Máximo</span><strong>25 cupos</strong></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CÓMO PARTICIPAR (destino provisional de los CTA) -->
+<section class="band join" id="participar" aria-labelledby="join-title">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Cómo participar</div>
+      <h2 id="join-title">Estamos preparando el primer reto.</h2>
+      <ul class="moves">
+        <li><b>Postúlate.</b> Completa el formulario a más tardar el <time datetime="2027-01-04">4 de enero</time>.</li>
+        <li><b>Arrancamos.</b> Nos vemos en el kick-off virtual el <time datetime="2027-01-10">domingo 10 de enero</time>.</li>
+      </ul>
+      <p id="form-link"><a class="btn primary" href="https://tally.so/r/Nq0ApN" target="_blank" rel="noopener">Completar el formulario<span class="sr"> (abre en una pestaña nueva)</span> <span aria-hidden="true">↗</span></a></p>
+      <p>Todavía nos falta confirmar:</p>
+      <ul class="todo">
+        <li>La hora del kick-off virtual.</li>
+        <li>Las condiciones de pago, custodia, excepciones y devolución de los depósitos.</li>
+        <li>Los criterios finales de ejercicio y aprendizaje.</li>
+      </ul>
+      <p style="margin-top:22px">Mientras tanto, puedes volver a revisar <a href="#habitos">los hábitos</a> o <a href="#compromiso">calcular tu compromiso</a>.</p>
+    </div>
+    <!-- Tally: solo aparece si embed.js carga; si no, queda el botón. -->
+    <div class="tally" id="tally" hidden>
+      <iframe data-tally-src="https://tally.so/embed/Nq0ApN?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1969" title="Participa en NODO"></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#inicio" aria-label="NODO, volver al inicio"><svg viewBox="0 0 455 100" aria-hidden="true"><use href="#logo-neg"/></svg></a>
+      <p class="sig" lang="en">Growth is better together.</p>
+    </div>
+    <nav aria-label="Pie de página">
+      <ul>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#habitos">Hábitos</a></li>
+        <li><a href="#compromiso">Compromiso económico</a></li>
+        <li><a href="#por-que-funciona">Por qué funciona</a></li>
+        <li><a href="#historia">Nuestra historia</a></li>
+        <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
+        <li><a href="#participar">Cómo participar</a></li>
+      </ul>
+    </nav>
+    <p class="legal">Prototipo v1. La identidad visual es una propuesta del brand book, pendiente de validación. Las condiciones del reto pueden cambiar antes de su publicación.</p>
+  </div>
+</footer>
+
+<script>
+{
+const root=document.documentElement;
+root.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* mark CTA links for implementers */
+document.querySelectorAll('a[href="#participar"]').forEach(a=>a.dataset.cta='participar');
+
+/* mobile menu */
+const mbtn=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
+const closeMenu=()=>{menu.classList.remove('open');mbtn.setAttribute('aria-expanded','false')};
+mbtn.addEventListener('click',()=>{const o=menu.classList.toggle('open');mbtn.setAttribute('aria-expanded',String(o));if(o)menu.querySelector('a').focus()});
+menu.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){closeMenu();mbtn.focus()}});
+
+/* scrollspy */
+const links=[...document.querySelectorAll('.nav-links a')];
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.setAttribute('aria-current',String(l.getAttribute('href')==='#'+en.target.id)))}})},{rootMargin:'-45% 0px -50% 0px'});
+['inicio','como-funciona','habitos','compromiso','por-que-funciona','historia','sobre-nosotros','participar'].forEach(id=>{const s=document.getElementById(id);if(s)spy.observe(s)});
+
+/* reveals */
+const rvObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in','reveal-on');rvObs.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+
+/* how it works: path fill + active step */
+const path=document.getElementById('path'),fill=path.querySelector('.fill'),steps=[...path.querySelectorAll('.step')];
+let ticking=false;
+const updPath=()=>{ticking=false;const r=path.getBoundingClientRect(),mid=innerHeight*.55;
+  const p=Math.max(0,Math.min(1,(mid-r.top)/r.height));fill.style.setProperty('--p',(p*100)+'%');
+  let cur=-1;steps.forEach((s,i)=>{const t=s.getBoundingClientRect().top+28;if(t<mid)cur=i});
+  steps.forEach((s,i)=>{s.classList.toggle('on',i<cur);s.classList.toggle('now',i===cur)})};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(updPath)}},{passive:true});
+addEventListener('resize',updPath);updPath();
+
+/* habit tabs */
+const tablist=document.querySelector('[role=tablist]'),tabs=[...tablist.querySelectorAll('[role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+tablist.hidden=false;
+const select=(i,focus)=>{tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;panels[j].hidden=!on;if(on){panels[j].classList.remove('enter');void panels[j].offsetWidth;panels[j].classList.add('enter')}});if(focus)tabs[i].focus();try{localStorage.setItem('nodo-tab',String(i))}catch(e){}};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListener('keydown',e=>{let n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!==null){e.preventDefault();select(n,true)}})});
+let saved=0;try{saved=+localStorage.getItem('nodo-tab')||0}catch(e){}
+select(Math.min(saved,2));
+
+/* calculator */
+/* PRECIOS: propuesta en revisión. Cambia aquí los valores (COP). access = precio de acceso según cuántos hábitos se eligen (no se suman); deposit = depósito por hábito. */
+const tally=document.createElement('script');
+tally.src='https://tally.so/widgets/embed.js';
+tally.onload=()=>{if(!window.Tally)return;document.getElementById('tally').hidden=false;document.getElementById('form-link').hidden=true;window.Tally.loadEmbeds()};
+document.body.appendChild(tally);
+const KICKOFF={time:''}; // p. ej. '7:00 p. m. (hora de Colombia)'
+if(KICKOFF.time)document.querySelector('[data-kickoff-time]').textContent=KICKOFF.time;
+const PRICING={access:{1:30000,2:55000,3:70000},deposit:250000};
+const fmt=n=>'$'+n.toLocaleString('es-CO');
+document.querySelectorAll('[data-price]').forEach(e=>{const k=e.dataset.price;e.textContent=fmt(k==='dep'?PRICING.deposit:PRICING.access[k])});
+const boxes=[...document.querySelectorAll('#calc input[type=checkbox]')];
+const $=id=>document.getElementById(id);
+const calc=()=>{const n=boxes.filter(b=>b.checked).length;
+  $('empty').hidden=n>0;$('res').hidden=!n;
+  if(!n)return;
+  const a=PRICING.access[n],d=n*PRICING.deposit;
+  $('acc').textContent=$('real').textContent=fmt(a);
+  $('dep').textContent=$('back').textContent=fmt(d);
+  $('tot').textContent=fmt(a+d)};
+boxes.forEach(b=>b.addEventListener('change',calc));calc();
+document.querySelectorAll('[data-add]').forEach(btn=>btn.addEventListener('click',()=>{const b=$('c-'+btn.dataset.add);if(!b.checked){b.checked=true;calc()}document.getElementById('compromiso').scrollIntoView({behavior:reduce.matches?'auto':'smooth'});setTimeout(()=>b.focus({preventScroll:true}),reduce.matches?0:600)}));
+
+/* principles: reveal "En NODO" */
+const prObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');prObs.unobserve(en.target)}}),{rootMargin:'0px 0px -20% 0px'});
+document.querySelectorAll('.pr').forEach(p=>prObs.observe(p));
+
+/* story: count up the figures once, when they come into view */
+document.getElementById('board-open').addEventListener('click',()=>document.getElementById('board-zoom').showModal());
+const nums=document.getElementById('nums'),cnts=[...nums.querySelectorAll('[data-count]')];
+const showNum=(e,k)=>{e.textContent=(e.dataset.pre||'')+Math.round(e.dataset.count*k)+(e.dataset.post||'')};
+if(!reduce.matches){
+  const numObs=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;numObs.unobserve(en.target);
+    const e=en.target.querySelector('[data-count]'),t0=performance.now();
+    const step=t=>{const x=Math.min(1,Math.max(0,(t-t0)/1100));showNum(e,1-(1-x)**3);if(x<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{rootMargin:'0px 0px -12% 0px'});
+  [...nums.children].forEach(li=>numObs.observe(li));
+}
+
+/* people: bios */
+const people=[...document.querySelectorAll('.person')];
+const setOpen=(p,o)=>{p.classList.toggle('open',o);p.querySelector('.meet').setAttribute('aria-expanded',String(o))};
+people.forEach(p=>{
+  const btn=p.querySelector('.meet');
+  btn.addEventListener('click',()=>{const o=!p.classList.contains('open');people.forEach(q=>q!==p&&setOpen(q,false));setOpen(p,o);if(o)p.querySelector('.bio a').focus({preventScroll:true})});
+  p.querySelector('.portrait').addEventListener('click',()=>{if(!p.classList.contains('open')){people.forEach(q=>q!==p&&setOpen(q,false));setOpen(p,true)}});
+  p.querySelector('.bio-x').addEventListener('click',()=>{setOpen(p,false);btn.focus()});
+});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const p=people.find(q=>q.classList.contains('open'));if(p){setOpen(p,false);p.querySelector('.meet').focus()}});
+document.addEventListener('click',e=>{people.forEach(p=>{if(p.classList.contains('open')&&!p.contains(e.target))setOpen(p,false)})});
+
+/* node network */
+function network(canvas,opts){
+  const ctx=canvas.getContext('2d');let W=0,H=0,dpr=1,nodes=[],links=[],me={x:0,y:0,tx:0,ty:0},user=false,t0=performance.now(),raf=0,visible=true;
+  let seed=opts.seed;const rnd=()=>((seed=(seed*16807)%2147483647)-1)/2147483646;
+  const build=()=>{const r=canvas.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    seed=opts.seed;nodes=[];const N=Math.round(Math.max(22,Math.min(46,W*H/9000)));
+    for(let i=0;i<N;i++){const x=rnd(),y=rnd();const g=(x+(1-y))/2;nodes.push({bx:12+x*(W-24),by:12+y*(H-24),r:2.5+g*5.5+rnd()*1.5,ph:rnd()*6.28,x:0,y:0})}
+    links=[];nodes.forEach((a,i)=>{const d=nodes.map((b,j)=>[j,(a.bx-b.bx)**2+(a.by-b.by)**2]).filter(e=>e[0]!==i).sort((p,q)=>p[1]-q[1]).slice(0,2);d.forEach(([j])=>{if(!links.some(l=>(l[0]===j&&l[1]===i)))links.push([i,j])})});
+    me.x=me.tx=W*opts.mx;me.y=me.ty=H*opts.my};
+  const draw=now=>{const t=(now-t0)/1000,move=!reduce.matches;
+    if(!user&&move){me.tx=W*(opts.mx+.18*Math.sin(t*.35));me.ty=H*(opts.my+.14*Math.sin(t*.5+1))}
+    me.x+=(me.tx-me.x)*(move?.08:1);me.y+=(me.ty-me.y)*(move?.08:1);
+    nodes.forEach(n=>{n.x=n.bx+(move?Math.sin(t*.6+n.ph)*3:0);n.y=n.by+(move?Math.cos(t*.5+n.ph)*3:0)});
+    ctx.clearRect(0,0,W,H);ctx.lineWidth=1;ctx.strokeStyle='#2E4A40';ctx.beginPath();links.forEach(([i,j])=>{ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y)});ctx.stroke();
+    const R=opts.reach*Math.min(W,H);const near=[];nodes.forEach(n=>{const d=Math.hypot(n.x-me.x,n.y-me.y);if(d<R)near.push([n,d])});
+    near.forEach(([n,d])=>{ctx.strokeStyle=`rgba(221,244,107,${(1-d/R)*.85})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(me.x,me.y);ctx.lineTo(n.x,n.y);ctx.stroke()});
+    nodes.forEach(n=>{const c=near.find(e=>e[0]===n);ctx.fillStyle=c?'#DDF46B':'#3D5E52';ctx.beginPath();ctx.arc(n.x,n.y,n.r+(c?1:0),0,6.283);ctx.fill()});
+    ctx.fillStyle='#FF5A36';ctx.beginPath();ctx.arc(me.x,me.y,opts.size,0,6.283);ctx.fill();
+    ctx.fillStyle='#F7F4EE';ctx.font='600 13px "DM Sans",Arial,sans-serif';ctx.fillText('tú',me.x+opts.size+6,me.y+4);
+    if(move&&visible)raf=requestAnimationFrame(draw)};
+  const start=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
+  const pt=e=>{const r=canvas.getBoundingClientRect();me.tx=e.clientX-r.left;me.ty=e.clientY-r.top;user=true;if(reduce.matches)start()};
+  canvas.addEventListener('pointermove',pt);canvas.addEventListener('pointerdown',pt);
+  canvas.addEventListener('pointerleave',()=>{user=false});
+  const ro=new ResizeObserver(()=>{build();start()});ro.observe(canvas);
+  const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start();else cancelAnimationFrame(raf)});io.observe(canvas);
+  reduce.addEventListener?.('change',start);
+}
+network(document.getElementById('net-hero'),{seed:7,mx:.42,my:.58,reach:.32,size:11});
+network(document.getElementById('net-final'),{seed:31,mx:.5,my:.5,reach:.55,size:13});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
